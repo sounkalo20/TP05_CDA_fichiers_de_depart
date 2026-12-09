@@ -28,7 +28,11 @@ function validerFamille(v) {
 // Message : "Choisissez une taille de panier : S, M ou L."
 // Piège : "toString" est une propriété de tout objet. Utilisez Object.hasOwn(TAILLES, v).
 function validerTaille(v) {
-  return ""; // à remplacer
+  const taille = TAILLES[v];
+  if (taille === undefined) {
+    return "Choisissez une taille de panier : S, M ou L.";
+  }
+  return "";
 }
 
 // TODO A3 : le nombre de paniers est un entier de 1 à MAX_PAR_FAMILLE.
@@ -39,12 +43,23 @@ function validerTaille(v) {
 //   plus de MAX_PAR_FAMILLE -> "Une famille ne peut pas commander plus de 2 paniers."
 // Indice : String(v).trim(), Number(v), Number.isInteger(n).
 function validerQuantite(v) {
-  return ""; // à remplacer
+  const qte = Number(v);
+  if (v === "") return "Indiquez le nombre de paniers.";
+  if (qte === NaN) return "Le nombre de paniers doit être un entier.";
+  if (qte < 1) return "Commandez au moins 1 panier.";
+  if (qte > MAX_PAR_FAMILLE) return "Une famille ne peut pas commander plus de 2 paniers.";
+  return "";
 }
 
 // TODO A3 : le créneau doit être dans CRENEAUX. Message : "Choisissez un créneau de retrait."
 function validerCreneau(v) {
-  return ""; // à remplacer
+  const creneau = CRENEAUX[v]
+
+  if(creneau === undefined) {
+    return "Choisissez un créneau de retrait.";
+  }
+
+  return ""
 }
 
 // ============================ PARTIE B ======================================
