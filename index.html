@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les Paniers Solidaires du Val · Commandes de la semaine · v0.2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Les Paniers Solidaires du Val</h1>
+    <p>Distribution le jeudi, de 17 h à 19 h, salle Jean-Moulin. Commandes avant le lundi midi. <span class="version">v0.2</span></p>
+  </header>
+  <main>
+    <section aria-labelledby="titre-form">
+      <h2 id="titre-form">Commander un panier</h2>
+      <form id="form-commande" novalidate>
+        <div class="champ">
+          <label for="famille">Nom de la famille</label>
+          <input id="famille" name="famille" type="text" autocomplete="family-name" required aria-describedby="erreur-famille">
+          <p class="erreur" id="erreur-famille"></p>
+        </div>
+        <div class="ligne">
+          <div class="champ">
+            <label for="taille">Taille du panier</label>
+            <select id="taille" name="taille" required aria-describedby="erreur-taille">
+              <option value="">Choisir…</option>
+              <option value="S">S · 1 à 2 personnes</option>
+              <option value="M">M · 3 à 4 personnes</option>
+              <option value="L">L · 5 personnes et plus</option>
+            </select>
+            <p class="erreur" id="erreur-taille"></p>
+          </div>
+          <div class="champ">
+            <label for="quantite">Nombre de paniers (1 ou 2)</label>
+            <input id="quantite" name="quantite" type="number" min="1" max="2" value="1" aria-describedby="erreur-quantite">
+            <p class="erreur" id="erreur-quantite"></p>
+          </div>
+        </div>
+        <fieldset aria-describedby="erreur-creneau">
+          <legend>Créneau de retrait</legend>
+          <label><input type="radio" name="creneau" value="17h-18h"> 17 h – 18 h</label>
+          <label><input type="radio" name="creneau" value="18h-19h"> 18 h – 19 h</label>
+          <p class="erreur" id="erreur-creneau"></p>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" id="bouton-envoyer">Enregistrer la commande</button>
+          <button type="button" id="bouton-annuler" hidden>Annuler la modification</button>
+        </div>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste">Commandes de la semaine</h2>
+      <p id="resume" aria-live="polite"></p>
+      <div class="outils">
+        <div><label for="recherche">Chercher une famille</label>
+        <input id="recherche" type="search" autocomplete="off"></div>
+        <div><label for="filtre">Afficher</label>
+        <select id="filtre">
+          <option value="toutes">Toutes</option>
+          <option value="à retirer">À retirer</option>
+          <option value="retiré">Retirées</option>
+        </select></div>
+      </div>
+      <table>
+        <thead><tr><th>Famille</th><th>Commande</th><th>Retrait</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody id="liste-commandes"></tbody>
+      </table>
+      <p id="vide">Aucune commande pour l'instant.</p>
+    </section>
+  </main>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
