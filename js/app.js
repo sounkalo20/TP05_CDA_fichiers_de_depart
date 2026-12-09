@@ -73,6 +73,7 @@ function afficher() {
 // TODO B1c, B4 : le gestionnaire du formulaire. Partie A : déjà écrit jusqu'à la validation.
 function envoyer(evenement) {
   evenement.preventDefault();
+  console.log(Object.fromEntries(new FormData(formulaire)))
   const donnees = lireFormulaire();
   const erreurs = validerCommande(donnees, commandes, enEdition);
   afficherErreurs(erreurs);
