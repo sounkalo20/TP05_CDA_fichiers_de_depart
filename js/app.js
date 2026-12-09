@@ -30,7 +30,13 @@ function sauvegarder() { }
 // Piège (question A1) : un radio non coché est ABSENT de FormData. Remplacez l'absence par "".
 function lireFormulaire() {
   const d = Object.fromEntries(new FormData(formulaire));
-  return { famille: d.famille ?? "" /* à compléter : taille, quantite, creneau */ };
+
+  return {
+    famille: (d.famille ?? "").trim(),
+    taille: (d.taille ?? "").trim(),
+    quantite: parseInt(d.quantite ?? 1),
+    creneau: (d.creneau ?? "").trim(),
+  };
 }
 
 // TODO A5 : pour chaque nom de CHAMPS :
