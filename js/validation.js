@@ -62,6 +62,8 @@ function validerCreneau(v) {
   return ""
 }
 
+
+
 // ============================ PARTIE B ======================================
 
 // Une clé de comparaison : sans espaces autour, sans majuscules, sans accents.
@@ -104,7 +106,19 @@ function validerCommande(recu, commandes, sauf) {
   const erreurs = {};
   const verif = (champ, message) => { if (message) erreurs[champ] = message; };
 
+  const c = {
+    famille: validerFamille(d.famille),
+    taille: validerTaille(d.taille),
+    quantite: validerQuantite(d.quantite),
+    creneau: validerCreneau(d.creneau),
+  };
+
   // TODO A4 : une ligne verif(...) par champ, avec les quatre fonctions de la partie A.
+
+  verif("famille", c.famille);
+  verif("taille", c.taille);
+  verif("quantite", c.quantite);
+  verif("creneau", c.creneau);
 
   // TODO B2 : deux règles qui dépendent des commandes déjà enregistrées.
   // 1. Une famille ne commande qu'une fois par semaine. Si la famille a déjà une commande :
