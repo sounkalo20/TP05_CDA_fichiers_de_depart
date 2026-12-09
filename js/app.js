@@ -45,6 +45,31 @@ function lireFormulaire() {
 //     SAUF pour "creneau" : un groupe de radios n'a pas de tagName, il n'a pas d'aria-invalid ;
 // puis donner le focus au premier champ en erreur (pour un groupe de radios : son premier bouton).
 function afficherErreurs(erreurs) {
+  let premierChampEnErreur = null;
+
+  for (const nomChamp of CHAMPS) {
+    const aErreur = Boolean(erreurs[nomChamp]);
+    const msg = document.querySelector("#erreur-" + nomChamp);
+    if (msg) {
+      msg.textContent = erreurs[nomChamp] ?? "";
+    }
+
+    const element = formulaire.elements[nomChamp];
+
+    // Pas d'aria-invalid sur le groupe de radios "creneau"
+    if (nomChamp !== "creneau" && element) {
+      element.setAttribute("aria-invalid", aErreur ? "true" : "false");
+    }
+
+    // On mémorise uniquement le premier champ en erreur
+    if (aErreur && premierChampEnErreur === null && element) {
+      premierChampEnErreur = element instanceof RadioNodeList ? element[0] : element;
+    }
+  }
+
+  if (premierChampEnErreur) {
+    premierChampEnErreur.focus();
+  }
 }
 
 function afficherMessage(texte, estErreur) {
@@ -85,6 +110,8 @@ function envoyer(evenement) {
   afficherErreurs(erreurs);
   if (Object.keys(erreurs).length > 0) {
     // TODO A6 : message rouge "Corrigez les 3 champ(s) signalé(s)." (le nombre d'erreurs) puis return
+    const n = Object.keys(erreurs).length;
+    afficherMessage(`Corrigez les ${n} champ(s) signalé(s).`, true);
     return;
   }
   // La commande est correcte. TODO B1c : créer l'objet { famille (sans espaces), taille, quantite (nombre),

@@ -28,8 +28,7 @@ function validerFamille(v) {
 // Message : "Choisissez une taille de panier : S, M ou L."
 // Piège : "toString" est une propriété de tout objet. Utilisez Object.hasOwn(TAILLES, v).
 function validerTaille(v) {
-  const taille = TAILLES[v];
-  if (taille === undefined) {
+  if (!Object.hasOwn(TAILLES, v)) {
     return "Choisissez une taille de panier : S, M ou L.";
   }
   return "";
@@ -44,8 +43,8 @@ function validerTaille(v) {
 // Indice : String(v).trim(), Number(v), Number.isInteger(n).
 function validerQuantite(v) {
   const qte = Number(v);
-  if (v === "") return "Indiquez le nombre de paniers.";
-  if (qte === NaN) return "Le nombre de paniers doit être un entier.";
+  if (String(v).trim() === "") return "Indiquez le nombre de paniers.";
+  if (!Number.isInteger(qte)) return "Le nombre de paniers doit être un entier.";
   if (qte < 1) return "Commandez au moins 1 panier.";
   if (qte > MAX_PAR_FAMILLE) return "Une famille ne peut pas commander plus de 2 paniers.";
   return "";
@@ -53,9 +52,8 @@ function validerQuantite(v) {
 
 // TODO A3 : le créneau doit être dans CRENEAUX. Message : "Choisissez un créneau de retrait."
 function validerCreneau(v) {
-  const creneau = CRENEAUX[v]
 
-  if(creneau === undefined) {
+  if (!CRENEAUX.includes(v)) {
     return "Choisissez un créneau de retrait.";
   }
 
