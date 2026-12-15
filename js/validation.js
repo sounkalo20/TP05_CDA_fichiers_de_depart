@@ -73,31 +73,39 @@ function cleFamille(nom) {
 // TODO B2 : renvoie la commande déjà enregistrée pour cette famille (ou undefined).
 // On compare avec cleFamille, et on ignore la commande dont l'id vaut `sauf` (celle qu'on modifie).
 // Indice : commandes.find(...)
-function commandeDeLaFamille(commandes, famille, sauf) {
-  return undefined; // à remplacer
+function commandeDeLaFamille(commandes, famille, sauf = null) {
+  const cle = cleFamille(famille);
+  return commandes.find(c => c.id !== sauf && cleFamille(c.famille) === cle);
 }
 
 // TODO B2 : nombre de paniers de cette taille encore disponibles = STOCK[taille] moins
 // la somme des quantités déjà commandées pour cette taille (sans compter la commande `sauf`).
 // Indice : filter puis reduce.
-function stockRestant(commandes, taille, sauf) {
-  return 0; // à remplacer
+function stockRestant(commandes, taille, sauf = null) {
+  const dejaCommandes = commandes
+    .filter(c => c.id !== sauf && c.taille === taille)
+    .reduce((total, c) => total + c.quantite, 0);
+  return (STOCK[taille] ?? 0) - dejaCommandes;
 }
 
 // TODO B1a : ce que le trésorier envoie au producteur le lundi : le nombre de paniers par taille.
 // Résultat attendu pour une liste vide : { S: 0, M: 0, L: 0 }
 function totauxParTaille(commandes) {
-  return { S: 0, M: 0, L: 0 }; // à remplacer
+  const totaux = { S: 0, M: 0, L: 0 };
+  for (const commande of commandes) {
+    totaux[commande.taille] += commande.quantite;
+  }
+  return totaux;
 }
 
 // TODO B1a : ce que les paniers coûtent à l'association, en centimes
 // (somme de TAILLES[taille].cout x quantité). Indice : reduce.
 function coutTotal(commandes) {
-  return 0; // à remplacer
+  return commandes.reduce((total, commande) => total + TAILLES[commande.taille].cout * commande.quantite, 0);
 }
 
 // Valide toute la commande : renvoie un objet { champ: message }, vide si tout va bien
-function validerCommande(recu, commandes, sauf) {
+function validerCommande(recu, commandes = [], sauf = null) {
   // Le serveur ne maîtrise pas ce qu'il reçoit : on force chaque champ en texte
   const d = {};
   for (const champ of ["famille", "taille", "quantite", "creneau"]) d[champ] = String(recu?.[champ] ?? "");
@@ -124,6 +132,18 @@ function validerCommande(recu, commandes, sauf) {
   // 2. Le stock : on ne teste que si la taille et la quantité sont valides. Si la quantité dépasse le reste :
   //    reste <= 0 -> erreurs.taille = "Plus de paniers de taille M cette semaine."
   //    sinon      -> erreurs.taille = "Il ne reste que 1 panier(s) de taille M."
+  if (!erreurs.famille && commandeDeLaFamille(commandes, d.famille, sauf)) {
+    erreurs.famille = `La famille ${d.famille.trim()} a déjà une commande cette semaine.`;
+  }
+
+  if (!erreurs.taille && !erreurs.quantite) {
+    const reste = stockRestant(commandes, d.taille, sauf);
+    if (Number(d.quantite) > reste) {
+      erreurs.taille = reste <= 0
+        ? `Plus de paniers de taille ${d.taille} cette semaine.`
+        : `Il ne reste que ${reste} panier(s) de taille ${d.taille}.`;
+    }
+  }
 
   return erreurs;
 }
