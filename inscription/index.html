@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les Paniers Solidaires du Val · Inscription des foyers</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Les Paniers Solidaires du Val</h1>
+    <p>Inscription annuelle des foyers bénéficiaires. Distribution le jeudi de 17 h à 19 h. <span class="version">v0.2</span></p>
+  </header>
+  <main>
+    <section aria-labelledby="titre-form">
+      <h2 id="titre-form">Inscrire un foyer</h2>
+      <form id="form-inscription" novalidate>
+        <div class="ligne">
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="family-name" required aria-describedby="erreur-nom">
+            <p class="erreur" id="erreur-nom"></p>
+          </div>
+          <div class="champ">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="erreur-prenom">
+            <p class="erreur" id="erreur-prenom"></p>
+          </div>
+        </div>
+        <div class="ligne">
+          <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel" required aria-describedby="erreur-telephone">
+            <p class="erreur" id="erreur-telephone"></p>
+          </div>
+          <div class="champ">
+            <label for="email">Adresse e-mail <span class="facultatif">(facultatif)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="erreur-email">
+            <p class="erreur" id="erreur-email"></p>
+          </div>
+        </div>
+        <div class="ligne">
+          <div class="champ">
+            <label for="personnes">Nombre de personnes (1 à 12)</label>
+            <input id="personnes" name="personnes" type="number" min="1" max="12" value="1" required aria-describedby="erreur-personnes">
+            <p class="erreur" id="erreur-personnes"></p>
+          </div>
+          <div class="champ">
+            <label for="taille">Taille de panier souhaitée</label>
+            <select id="taille" name="taille" required aria-describedby="erreur-taille">
+              <option value="">Choisir…</option>
+              <option value="S">S · 1 à 2 personnes</option>
+              <option value="M">M · 3 à 4 personnes</option>
+              <option value="L">L · 5 personnes et plus</option>
+            </select>
+            <p class="erreur" id="erreur-taille"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" id="bouton-envoyer">Enregistrer l'inscription</button>
+        </div>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste">Foyers inscrits</h2>
+      <p id="resume" aria-live="polite"></p>
+      <table>
+        <thead>
+          <tr><th>Foyer</th><th>Téléphone</th><th>E-mail</th><th>Foyer / Panier</th></tr>
+        </thead>
+        <tbody id="liste-inscriptions"></tbody>
+      </table>
+      <p id="vide">Aucune inscription pour l'instant.</p>
+    </section>
+  </main>
+  <script src="validation.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
